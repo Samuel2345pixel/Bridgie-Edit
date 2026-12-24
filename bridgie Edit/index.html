@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+  <title>Bridgie Edit</title>
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <!-- Slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <!-- Custom styles -->
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .cart-trigger {
+      position: relative;
+      cursor: pointer;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #f89cab;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 50%;
+      padding: 2px 6px;
+      line-height: 1;
+    }
+    .shop_section .box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .add-to-cart-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: #101010;
+      color: #fff;
+      border: 1px solid #101010;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .add-to-cart-btn:hover {
+      background: #f89cab;
+      border-color: #f89cab;
+    }
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      gap: 10px;
+    }
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .cart-item-info img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      background: #f9f9f9;
+      border-radius: 4px;
+      padding: 4px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 4px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .cart-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #101010;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 9999;
+    }
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero_area">
+    <!-- header section -->
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="index.html">
+          <span>Bridgie Edit</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class=""></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item active">
+              <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#shop">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#why">Why Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonial">Testimonial</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact Us</a>
+            </li>
+          </ul>
+          <div class="user_option">
+            <a href="https://wa.me/233598816363" 
+             target="_blank"
+             rel="noonpener noreferrer"
+               aria-label="chat on whatsApp">
+               <i class="fa fa-whatsapp"aria-hidden="true"></i>
+              <span>whatsapp</span>
+            </a>
+            <a href="#" class="cart-trigger" data-toggle="modal" data-target="#cartModal" aria-label="Open Cart">
+              <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+              <span class="cart-badge" id="cartCount">0</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- end header section -->
+
+    <!-- slider section -->
+    <section class="slider_section">
+      <div class="slider_container">
+        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-7">
+                    <div class="detail-box">
+                      <h1>Welcome To Bridgie Edit <br> Gift Shop</h1>
+                      <p>Thoughtfully curated rings, watches, bouquets, plush gifts, and keepsakes for every celebration. please Send a screenshot of your favorite items, and lets disccuss the rest on whattsApp</p>
+                      <a href="#shop">Shop Now</a>
+                    </div>
+                  </div>
+                  <div class="col-md-5">
+                    <div class="img-box">
+                      <img src="images/slider-img.png" alt="Bridgie Edit gift collection" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-7">
+                    <div class="detail-box">
+                      <h1>Same-Day Gift <br> Delivery</h1>
+                      <p>Surprise your loved ones with fast delivery, neat gift wrapping, and custom message cards.</p>
+                      <a href="#contact">Contact Us</a>
+                    </div>
+                  </div>
+                  <div class="col-md-5">
+                    <div class="img-box">
+                      <img src="images/saving-img.png" alt="Gift box savings" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel_btn-box">
+            <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+              <i class="fa fa-arrow-left" aria-hidden="true"></i>
+              <span class="sr-only">Previous</span>
+            </a>
+            <img src="images/line.png" alt="" />
+            <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+              <i class="fa fa-arrow-right" aria-hidden="true"></i>
+              <span class="sr-only">Next</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end slider section -->
+  </div>
+  <!-- end hero area -->
+
+  <!-- shop section (24 Products) -->
+  <section class="shop_section layout_padding" id="shop">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Latest Products</h2>
+      </div>
+      <div class="row" id="productGrid"></div>
+    </div>
+  </section>
+  <!-- end shop section -->
+
+  <!-- saving section -->
+  <section class="saving_section">
+    <div class="box">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="img-box">
+              <img src="images/saving-img.png" alt="New arrivals savings">
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="detail-box">
+              <div class="heading_container">
+                <h2>Best Savings on <br> new arrivals</h2>
+              </div>
+              <p>Bundle flowers, jewelry, and plush gifts together for birthdays, anniversaries, and graduations.</p>
+              <div class="btn-box">
+                <a href="#shop" class="btn1">Buy Now</a>
+                <a href="#contact" class="btn2">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end saving section -->
+
+  <!-- why section -->
+  <section class="why_section layout_padding" id="why">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Why Shop With Us</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="box">
+            <div class="img-box">
+              <i class="fa fa-truck fa-3x" aria-hidden="true"></i>
+            </div>
+            <div class="detail-box">
+              <h5>Fast Delivery</h5>
+              <p>Quick doorstep delivery right across Kumasi and nearby areas.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="box">
+            <div class="img-box">
+              <i class="fa fa-gift fa-3x" aria-hidden="true"></i>
+            </div>
+            <div class="detail-box">
+              <h5>Free Shipping</h5>
+              <p>Enjoy free shipping on qualifying gift bundles and orders.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="box">
+            <div class="img-box">
+              <i class="fa fa-star fa-3x" aria-hidden="true"></i>
+            </div>
+            <div class="detail-box">
+              <h5>Best Quality</h5>
+              <p>Every item is hand-checked and neatly packaged before dispatch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end why section -->
+
+  <!-- contact section -->
+  <section class="contact_section" id="contact">
+    <div class="container px-0">
+      <div class="heading_container">
+        <h2>Contact Us</h2>
+      </div>
+    </div>
+    <div class="container container-bg">
+      <div class="row">
+        <div class="col-lg-7 col-md-6 px-0">
+          <div class="map_container">
+            <div class="map-responsive">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17048.165364526343!2d-1.5854322971439232!3d6.675433993114183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb946c39956a09%3A0x67868ca2b098015f!2sKwame%20Nkrumah%20University%20of%20Science%20and%20Technology%2C%20Kumasi!5e1!3m2!1sen!2sgh!4v1798066022109!5m2!1sen!2sgh"
+                style="border:0; width:100%; height:450px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5 px-0">
+          <form action="#" onsubmit="alert('Message sent! We will reach out shortly.'); this.reset(); return false;">
+            <div><input type="text" name="name" placeholder="Name" required /></div>
+            <div><input type="email" name="email" placeholder="Email" required /></div>
+            <div><input type="text" name="phone" placeholder="Phone" /></div>
+            <div><input type="text" name="message" class="message-box" placeholder="Message" required /></div>
+            <div class="d-flex">
+  <a href="https://wa.me/233598816363?text=Hello%2C%20I%27d%20like%20to%20discuss%20an%20item." target="_blank">
+              <button type="submit">SEND</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end contact section -->
+
+  <!-- client section -->
+  <section class="client_section layout_padding" id="testimonial">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Testimonial</h2>
+      </div>
+    </div>
+    <div class="container px-0">
+      <div id="customCarousel2" class="carousel carousel-fade" data-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="box">
+              <div class="client_info">
+                <div class="client_name">
+                  <h5>Morijorch</h5>
+                  <h6>Verified Buyer</h6>
+                </div>
+                <i class="fa fa-quote-left" aria-hidden="true"></i>
+              </div>
+              <p>Fast delivery and the gift box looked even better in person. My sister loved the bouquet and watch set!</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="box">
+              <div class="client_info">
+                <div class="client_name">
+                  <h5>Abena  </h5>
+                  <h6>Verified Buyer</h6>
+                </div>
+                <i class="fa fa-quote-left" aria-hidden="true"></i>
+              </div>
+              <p>Ordering was super easy and customer service kept me updated until the package arrived.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end client section -->
+
+  <!-- footer -->
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; <span id="displayYear"></span> Bridgie Edit. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1" role="dialog" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">Your Shopping Cart</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="cartItemsContainer"></div>
+        <div class="modal-footer flex-column align-items-stretch">
+          <div class="d-flex justify-content-between mb-2">
+            <strong>Subtotal:</strong>
+            <strong id="cartSubtotal">&#8373;0.00</strong>
+          </div>
+          <div class="d-flex justify-content-between" style="gap: 10px;">
+            <button type="button" class="btn btn-outline-danger btn-sm" id="clearCartBtn">Clear Cart</button>
+            <button type="button" class="btn btn-dark btn-sm flex-grow-1" id="checkoutBtn">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="cart-toast" id="cartToast">Added to cart</div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <script>
+    document.getElementById("displayYear").textContent = new Date().getFullYear();
+
+    // 24 Gift Products (reusing existing images/p1.png - p8.png; swap filenames anytime)
+    const products = [
+      { id: 1,  name: "Classic Shoe",       price: 200, image: "images/s17.jpg", tag: "New" },
+      { id: 2,  name: "Shoe",        price: 300, image: "images/s15.jpg", tag: "New" },
+      { id: 3,  name: "shoe",        price: 300, image: "images/S7.Jpg", tag: "New" },
+      { id: 4,  name: "Rose Flower Bouquet",     price: 45,  image: "images/p4.png", tag: "New" },
+      { id: 5,  name: "Cream Teddy Bear",        price: 95,  image: "images/p5.png", tag: "New" },
+      { id: 6,  name: "Mixed Tulip Bouquet",     price: 70,  image: "images/p6.png", tag: "New" },
+      { id: 7,  name: "Chronograph Watch",       price: 400, image: "images/p7.png", tag: "Hot" },
+      { id: 8,  name: "Quality jersey",  price: 450, image: "images/j1.jpg", tag: "Hot" },
+      { id: 9,  name: "New balance",       price: 180, image: "images/s1.jpg", tag: "New" },
+      { id: 10, name: "Purse",     price: 320, image: "images/purse.png", tag: "New" },
+      { id: 11, name: "Jumbo Hug Teddy Bear",    price: 160, image: "images/p3.png", tag: "Hot" },
+      { id: 12, name: "Sunflower Mini Bouquet",  price: 60,  image: "images/p4.png", tag: "New" },
+      { id: 13, name: "hand Bag",      price: 120, image: "images/b17.jpg", tag: "New" },
+      { id: 14, name: "cute Bag",   price: 135, image: "images/b19.jpg", tag: "New" },
+      { id: 15, name: "Jersey",       price: 300, image: "images/fjersey.jpg", tag: "New" },
+      { id: 16, name: "Orange Bag",     price: 260, image: "images/b15.jpg", tag: "New" },
+      { id: 17, name: "Promise Knot Ring",       price: 210, image: "images/p1.png", tag: "New" },
+      { id: 18, name: "Michael Kors",  price: 550, image: "images/b121.jpg", tag: "Set" },
+      { id: 19, name: "Graduation Teddy Bear",   price: 140, image: "images/p3.png", tag: "Gift" },
+      { id: 20, name: "Pastel Baby's Breath",    price: 85,  image: "images/p4.png", tag: "New" },
+      { id: 21, name: "PSG Jersey",      price: 250, image: "images/j5.jpg", tag: "New" },
+      { id: 22, name: "Romantic Red Bouquet",    price: 150, image: "images/p6.png", tag: "Hot" },
+      { id: 23, name: "Black Bag",      price: 420, image: "images/b1.jpg", tag: "New" },
+      { id: 24, name: "female Jersey",       price: 250, image: "images/j9.jpg", tag: "VIP" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("bridgie_cart") || "[]");
+
+    const productGrid = document.getElementById("productGrid");
+    const cartCount = document.getElementById("cartCount");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const cartToast = document.getElementById("cartToast");
+
+    function formatCedis(amount) {
+      return "&#8373;" + Number(amount).toFixed(2);
+    }
+
+    function showToast(msg) {
+      cartToast.textContent = msg;
+      cartToast.classList.add("show");
+      setTimeout(() => cartToast.classList.remove("show"), 1600);
+    }
+
+    function saveCart() {
+      localStorage.setItem("bridgie_cart", JSON.stringify(cart));
+    }
+
+    function renderProducts() {
+      productGrid.innerHTML = products.map(p => `
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+          <div class="box">
+            <div>
+              <div class="img-box">
+                <img src="${p.image}" alt="${p.name}">
+              </div>
+              <div class="detail-box">
+                <h6>${p.name}</h6>
+                <h6>Price <span>${formatCedis(p.price)}</span></h6>
+              </div>
+              <div class="new">
+                <span>${p.tag}</span>
+              </div>
+            </div>
+            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">
+              <i class="fa fa-shopping-bag" aria-hidden="true"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      showToast(`Added "${product.name}" to cart`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      cartCount.textContent = totalItems;
+      cartSubtotal.innerHTML = formatCedis(subtotal);
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p class="text-center text-muted my-4">Your cart is empty.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item-row">
+          <div class="cart-item-info">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <div style="font-weight:600; font-size:14px;">${item.name}</div>
+              <div style="font-size:13px; color:#666;">${formatCedis(item.price)}</div>
+            </div>
+          </div>
+          <div class="qty-controls">
+            <button onclick="updateQty(${item.id}, -1)" aria-label="Decrease">-</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" aria-label="Increase">+</button>
+            <button onclick="removeItem(${item.id})" class="ml-1 text-danger" aria-label="Remove">&times;</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = [];
+      saveCart();
+      renderCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      alert(`Order placed! Total: GHS ${total.toFixed(2)}. Thank you for shopping with Bridgie Edit.`);
+      cart = [];
+      saveCart();
+      renderCart();
+      $("#cartModal").modal("hide");
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+
+</html>
